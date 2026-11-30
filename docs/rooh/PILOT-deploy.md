@@ -122,7 +122,7 @@ $B grant-revoke --grant-id <grantId>    # new requests under it are denied
 | R5 scoped handoff | PASS on the real relay; negatives denied before browser/model work | [R5](plans/R5-live-evidence.md) |
 | R6 bounded loop | auto-dispatch off/on, one-repair and second-defect-stop fixtures, metrics | [R6](plans/R6-live-evidence.md) |
 
-Besides the two brokers and the relay, the pilot's QA side runs the QA-07 deployment and an R5 adapter container (Playwright image) on the same host; the Figma side runs on a separate runner host and reaches the Figma2Code broker through a reconnecting tunnel. Model calls go through subscription bridges that report no token usage, so dollar cost is not measured.
+Besides the two brokers and the relay, the pilot's QA side runs the QA-07 deployment on the same host. Since 2026-11-30 the QA job adapter is the compose service `job-adapter` in the QA-07 stack, at qa-agent `3dd367c`. It is enabled by `QA07_JOB_DIR`/`QA07_JOB_CHANNEL_ID` in the QA-07 env file and has a heartbeat healthcheck. The old hand-started adapter container is stopped and kept for rollback: stop `job-adapter`, start the old container, remove the two env lines. The Figma side still runs on a separate runner host and reaches the Figma2Code broker through a reconnecting tunnel; moving it onto the team host is planned in [R7](plans/R7-durable-pipeline.md). Since 2026-11-30 the bridges report real token usage. Claude cost is recorded as a subscription equivalent (API list price, not an invoice); Codex reports tokens only, so its cost stays null.
 
 ## Owner onboarding
 
@@ -142,12 +142,8 @@ Besides the two brokers and the relay, the pilot's QA side runs the QA-07 deploy
 
 ## Pending
 
-| Item | Who | Blocks |
-| --- | --- | --- |
-| Owner verdicts in Buzz: QA-07 results (R2), and pipeline notices `dae8aee6…` (R5/R6 happy path), `a478b503…` (real repair-fixture PASS), `d3c48445…` (swap fixture, reference swap disclosed) | owner | R2 Done, R6 Done, pilot Done |
-| Pipeline is hand-run: nothing starts Figma → QA automatically | operator, then owner decision on a scheduler | organization MVP (autonomous handoff) |
-| Cross-host candidate bundle transfer before `job.request` (temporary sync loop, racy) | Figma2Code harness follow-up | reliable repair loop |
-| Pre-sign guard flags long non-hex run ids as secrets (`secret:high_entropy`) | Figma2Code harness follow-up | repair run ids need a short workaround |
-| Model cost measurement (bridges report 0 tokens) | operator | R6 cost metric |
-| Team access without an SSH tunnel (TLS name or private network) | owner decision | organization use beyond one person |
-| Confirm and, before 2027-02-15, reissue attestations | operator | agent publishing after expiry |
+Open items are tracked in the [backlog](BACKLOG.md), which is the single list. The main ones for this pilot:
+- B-01: owner verdicts on the pipeline notices.
+- B-14: confirm the attestation expiry, and reissue the attestations before it.
+- B-15 to B-20: R7, the pipeline without hand-run parts.
+- P-01: team access without the SSH tunnel.

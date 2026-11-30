@@ -1,6 +1,6 @@
 # Discovery interviewer: learn what every department needs
 
-Status: pilot in progress, started 2026-11-30. Task rows B-07…B-13 in the [backlog](BACKLOG.md).
+Status: pilot service live since 2026-11-30 (AC-01…AC-06 pass); waiting for the owner's own test run before any employee gets a link (B-08). Task rows B-07…B-13 in the [backlog](BACKLOG.md).
 
 ## Problem and outcome
 
@@ -72,3 +72,52 @@ The service runs as its own compose project on the team host, on loopback, behin
   - The export is checked.
   - The owner tries their own test link before any employee receives a link (B-08).
 - **Rollback.** Stop the compose project and remove the proxy path. No other system depends on it.
+
+## Pilot record (2026-11-30)
+
+**Built.** A small Node service with SQLite, in its own compose project on the team host, behind the shared reverse proxy under `/discovery/`.
+- The link secret sits in the URL fragment and travels in a request header. Only its hash is stored.
+- Each reply streams from a `claude -p` bridge on the owner's Mac (Rooh subscription). The bridge has fixed prompts, no tools, no settings, hooks or MCP, and never skips permissions.
+- A reverse tunnel to a Unix socket connects the bridge to the service; it reconnects in about 6 s.
+- The admin CLI creates, lists, revokes, purges and exports links.
+- The provider can be switched to the Anthropic API, but that is not enabled (owner's money decision).
+- The service repository holds the operator README with commands and limits. It is local, with a source bundle kept on the host, until B-13.
+
+**Verified.** The agent ran one full interview through the public URL as a marketing creative: 13 answers, card, one correction, confirmation, export.
+
+| AC | Result |
+| --- | --- |
+| AC-01 | pass: opens without an account, Russian greeting, asks about the role |
+| AC-02 | pass: follow-ups build on the answers (last real case, minutes, errors) |
+| AC-03 | pass: correction applied, then confirmed; summaries count confirmed cards only |
+| AC-04 | pass: a revoked link returns 404 through the page and the API |
+| AC-05 | pass: with the bridge down, a clear "unavailable" state, the answer is kept, retry works |
+| AC-06 | pass: the department summary lists candidates with impact/effort; an empty department says so |
+
+Timing: first words in 1.5–5 s, a full reply in 3.5–7 s, the card in about 40 s.
+
+**Limits.**
+- 2000 characters per answer and 40 answers.
+- Per link: 8 model calls a minute, 150 a day, one request at a time.
+- Wrap-up at about 17 minutes, hard stop at 45 active minutes.
+- Links expire after 30 days.
+- The container is limited to 1 CPU and 512 MB.
+
+**Findings.**
+1. **Subscription context leaks the account identity to the model.** In the first run the interviewer used the account owner's first name. Fixed in two layers: a prompt rule, and bridge-side redaction of emails, local paths and owner terms. Extraction probes then returned nothing, and the test transcript was deleted. Re-probe after every CLI upgrade (B-22).
+2. **Tunnel recovery.** A dropped TCP forward blocked the tunnel from reconnecting. Moving to a Unix socket fixed it.
+3. **Mac dependency.** While the owner's Mac sleeps, interviews pause in the "unavailable" state until B-12 is decided.
+
+**Interviewer, in short.**
+- Russian, formal "вы", one question per message.
+- It explains the AI-native goal and covers a checklist rather than a fixed form: role, recurring tasks with frequency and time, the 2–3 biggest time sinks walked through on the last real example, tools and data copied by hand, pains and handoffs, what to give to AI and what not.
+- Each department gets its own focus list.
+- It never asks for passwords or customer data, and steers off-topic or injection attempts back to the interview.
+- The card is strict JSON: tasks, systems, data, pains, handoffs, 2–6 candidates with impact/effort, items not for AI, quotes, open questions.
+
+**Next.**
+1. B-08: owner test run.
+2. 2–3 links per pilot department.
+3. Export, then department summaries.
+4. Post a summary in the Buzz `discovery` channel and write the automation map (B-10).
+5. Turn the top candidates into roadmap slices (B-11).
