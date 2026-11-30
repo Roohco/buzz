@@ -4,6 +4,42 @@ Status: living document, started 2026-11-30. This is the single task list for th
 
 Like the rest of this directory, the backlog holds no credentials, private payloads, internal hostnames or connection details. Operational detail stays in the protected pilot records.
 
+## Resume here (state on 2026-11-30)
+
+Read this section first when you come back to the program.
+
+**Running now.**
+- The pilot relay and both brokers run on the team host.
+- QA-07 is deployed at qa-agent `3dd367c`, with token-usage telemetry.
+- The QA job adapter is the compose service `job-adapter`. The old hand-started container is stopped and kept for rollback (B-21).
+- The Discovery interviewer is live. No employee has a link yet.
+- figma2code `develop` is at `03c560d` (bridge usage telemetry).
+
+**Waiting on the owner.** Nothing below proceeds without these:
+- B-01: verdicts on three pipeline notices.
+- B-08: try the Discovery test link and approve sending links.
+- B-12/B-15: Claude subscription login on the team host, so nothing depends on the owner's Mac being awake.
+- B-13: GitHub repository for the Discovery service.
+- B-17: OK to put the Figma token file on the team host.
+
+**Next agent work, in order.**
+1. B-16: stable job root.
+2. B-17: Figma runner on the team host, once the owner says OK.
+3. B-14: attestation expiry check.
+4. B-21: remove the old adapter container after a few clean days.
+5. After B-08: B-09 interviews, then B-10 summary, then B-11 roadmap slices.
+
+**Where things are.**
+- Pilot operations: [PILOT-deploy](PILOT-deploy.md) and the operator README on the host.
+- Discovery: [DISCOVERY](DISCOVERY.md) and the service README, which holds the operate commands and the pilot log.
+- R7: [plan](plans/R7-durable-pipeline.md).
+- Evidence: `plans/R*-live-evidence.md`.
+
+**Known environment gotchas.**
+- The runner host (mac2) was unreachable on 2026-11-30. The qa-agent gate then ran in a throwaway Playwright container on the team host. There, 8 `review-candidate` tests fail because the container has no Chromium sandbox; they fail the same way on main.
+- Figma2Code PRs fail CI `verify` unless the body cites the program's Trello card.
+- Deploy QA-07 once, after the last merge. Two concurrent deploys broke compose on 2026-11-24.
+
 ## Program goal
 
 Every Rooh department runs its routine through agents coordinated in Buzz, with humans keeping decision authority. The first two departments were QA (the QA-07 agent) and design-to-code (the Figma2Code agent). Roadmap R0–R6 connected them into one bounded pipeline. The next step is to learn what the other departments need, through the [Discovery interviewer](DISCOVERY.md).
@@ -35,7 +71,7 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 
 | ID | Task | Status | Who | Done when |
 | --- | --- | --- | --- | --- |
-| B-01 | Owner verdicts ✅/❌ on the three R5/R6 owner notices in the figma QA channel | blocked:owner | owner | Each notice has a reaction, and the intake ledger records it |
+| B-01 | Owner verdicts ✅/❌ on the three R5/R6 owner notices in the figma QA channel: `dae8aee6…` (R5/R6 happy path), `a478b503…` (real repair-fixture PASS), `d3c48445…` (swap fixture, reference swap disclosed) | blocked:owner | owner | Each notice has a reaction, and the intake ledger records it |
 | B-21 | Remove the stopped hand-started adapter container after the compose service has run cleanly for a few days | todo | agent | Container removed; adapter healthy |
 | B-22 | Discovery bridge: Claude subscription context leaks the account email/name to the model — prompt rule + bridge redaction shipped; recheck after any CLI upgrade | todo | agent | One probe per CLI upgrade returns no account identity |
 | B-14 | Re-read the g2 attestation expiry on the pilot host and correct PILOT-deploy if it differs from 2027-02-15 | todo | agent | Value confirmed from the host |
