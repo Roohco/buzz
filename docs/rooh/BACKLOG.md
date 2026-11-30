@@ -24,6 +24,8 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 | R5 scoped Figma → QA handoff | done live 2026-11-24 | [R5 live](plans/R5-live-evidence.md) |
 | R6 bounded pipeline with one repair | done live 2026-11-24/25 | [R6 live](plans/R6-live-evidence.md) |
 | B-02 R3–R6 evidence docs and PILOT-deploy refresh | done 2026-11-30 | PR #23 |
+| B-04 R7 durable pipeline design | done 2026-11-30 | [R7 plan](plans/R7-durable-pipeline.md) |
+| B-06 R7 remaining slices defined | done 2026-11-30, split into B-15–B-20 | [R7 plan §6](plans/R7-durable-pipeline.md#6-slices) |
 | Buzz Rooh desktop flavor, owner key, re-attested agents | done 2026-11-18/19 | [desktop build](desktop-rooh-build.md), [pilot](PILOT-deploy.md) |
 
 ## Open tasks
@@ -33,9 +35,13 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 | B-01 | Owner verdicts ✅/❌ on the three R5/R6 owner notices in the figma QA channel | blocked:owner | owner | Each notice has a reaction, and the intake ledger records it |
 | B-14 | Re-read the g2 attestation expiry on the pilot host and correct PILOT-deploy if it differs from 2027-02-15 | todo | agent | Value confirmed from the host |
 | B-03 | Real token usage and cost from the model bridges (claude -p JSON usage, Codex events); missing values are null, not 0 | doing | agent | Telemetry shows non-null usage for a real job; per-job cost metric in the DoD is measurable |
-| B-04 | R7 design: durable pipeline without session-run tunnels, sync loops or hand-started containers | doing | agent | `plans/R7-durable-pipeline.md` merged with slices and estimates |
-| B-05 | R7 slice 1: QA job adapter as a compose service with restart and healthcheck | doing | agent → deploy by lead session | Running as a service on the pilot; the hand-started container is removed |
-| B-06 | R7 remaining slices (figma generation host, bridge durability, bundle transfer without sync loops) | todo | agent | Defined by B-04 |
+| B-05 | R7 slice 1: QA job adapter as a compose service with restart and healthcheck | doing (code: qa-agent PR #164) | agent → deploy by lead session | Running as a service on the pilot; the hand-started container is removed |
+| B-15 | R7: Claude subscription bridge on the team host for QA review and G0 (own login volume, loopback); retire the Mac bridges and their tunnels. 1–1.5 d | blocked:owner | owner logs in (same decision as B-12), then agent | Adapter, QA-07 and G0 calls succeed with the Mac asleep |
+| B-16 | R7: stable job root on the team host (out of the dated R5 directory), shared by the Figma side (writes the store) and QA (reads). 0.5 d | todo | agent | Adapter runs from the new root; old directory archived |
+| B-17 | R7: Figma2Code runner on the team host — image, pinned harness, Figma token file, compose one-shot with CPU/memory limits and Strands-idle wait; writes the shared store, so the sync loops and the broker tunnel are deleted. 2–3 d | todo (token file needs owner OK) | agent | One pipeline generated on the team host reaches QA without any sync loop or tunnel |
+| B-18 | R7: G0 through the team-host bridge (or Codex container mode) and one live pipeline end to end on the team host with the Macs asleep. 1 d | todo | agent | Evidence record for that run |
+| B-19 | R7: pipeline start from Buzz — Figma2Code intake service; A1 frame confirmation as an owner reaction; one pipeline at a time. 3–5 d | todo | agent | Owner task in Buzz starts a pipeline without an operator |
+| B-20 | R7: ops — deploy idle check counts adapter jobs, alerts for the Figma runner, remove Mac/runner-host leftovers. 0.5–1 d | todo | agent | Nothing of the pipeline runs from a session or a Mac |
 | B-07 | Discovery interviewer pilot service (see [DISCOVERY](DISCOVERY.md)) | doing | agent | Deployed; one end-to-end interview by the agent; owner test link handed over |
 | B-08 | Owner tests the Discovery interviewer and approves sending links | blocked:owner | owner | Owner confirms; first 2–3 pilot links issued |
 | B-09 | Discovery pilot interviews: marketing/creatives, product/analytics, support/operations, dev/management | todo | owner sends links; agent follows up | ≥1 confirmed card per department |
