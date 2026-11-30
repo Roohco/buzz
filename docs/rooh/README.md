@@ -9,6 +9,10 @@ This directory is the reviewable contract for the Rooh-owned `Roohco/buzz` fork.
 | [PRD](PRD.md) | Users, outcomes, first product slice, scope and measurable acceptance |
 | [Technical architecture](ARCHITECTURE.md) | Boundaries, contracts, data flow, authority, failure handling and rollout |
 | [R2 live evidence](plans/R2-live-evidence.md) | First real QA-07 card projected to Buzz on the pilot |
+| [R3 live evidence](plans/R3-live-evidence.md) | One real Figma screen to a pinned, explicitly unvalidated candidate |
+| [R4 live evidence](plans/R4-live-evidence.md) | Independent QA review of that candidate (PASS on the fifth attempt) |
+| [R5 live evidence](plans/R5-live-evidence.md) | Scoped Figma-to-QA handoff on the real relay, with negative cases |
+| [R6 live evidence](plans/R6-live-evidence.md) | Bounded pipeline: repair fixtures, stop rule, auto-dispatch off/on, metrics |
 | [Definition of Done](DOD.md) | Evidence required to call each slice complete and production ready |
 | [Decision records and job telemetry](decision-records.md) | Reviewer reply format, label taxonomy, decision record and per-job telemetry fields |
 | [Technical roadmap](ROADMAP.md) | Dependency order, delivery slices, local/remote gates and stop criteria |
