@@ -1,0 +1,62 @@
+# Backlog: Rooh AI Native Organization
+
+Status: living document, started 2026-11-30. This is the single task list for the Rooh Buzz program. GitHub issues are disabled on this fork, and the private Kanban AI `Buzz` project tracks the separate operator roadmap (see [Kanban AI operations](../kanban-ai.md)); if Rooh work moves there, this file becomes a pointer, not a second copy. Every agent or session that starts, finishes or blocks a task updates its row in the same PR as the work. Product intent lives in [PRD](PRD.md), gates in [DoD](DOD.md), sequence in [roadmap](ROADMAP.md).
+
+Like the rest of this directory, the backlog holds no credentials, private payloads, internal hostnames or connection details. Operational detail stays in the protected pilot records.
+
+## Program goal
+
+Every Rooh department runs its routine through agents coordinated in Buzz, with humans keeping decision authority. The first two departments were QA (the QA-07 agent) and design-to-code (the Figma2Code agent). Roadmap R0–R6 connected them into one bounded pipeline. The next step is to learn what the other departments need, through the [Discovery interviewer](DISCOVERY.md).
+
+## Status legend
+
+`todo` · `doing` · `blocked:owner` (waits for an owner-only input) · `done` · `parked` (deliberately deferred)
+
+## Done so far (summary)
+
+| Item | Result | Evidence |
+| --- | --- | --- |
+| R0 fork CI and provenance | done | [R0 canary](plans/R0-broker-canary.md) |
+| R1 real-relay agent proof | done | [R1 real relay](plans/R1-real-relay-proof.md), [R1 CI proof](plans/R1-ci-proof-evidence.md) |
+| R2 QA-07 result in Buzz | done, owner ✅ on 2026-11-19 | [R2 live](plans/R2-live-evidence.md) |
+| R3 one-screen Figma candidate | done live 2026-11-20/22 | [R3 live](plans/R3-live-evidence.md) |
+| R4 independent candidate QA | done live 2026-11-22 | [R4 live](plans/R4-live-evidence.md) |
+| R5 scoped Figma → QA handoff | done live 2026-11-24 | [R5 live](plans/R5-live-evidence.md) |
+| R6 bounded pipeline with one repair | done live 2026-11-24/25 | [R6 live](plans/R6-live-evidence.md) |
+| B-02 R3–R6 evidence docs and PILOT-deploy refresh | done 2026-11-30 | PR #23 |
+| Buzz Rooh desktop flavor, owner key, re-attested agents | done 2026-11-18/19 | [desktop build](desktop-rooh-build.md), [pilot](PILOT-deploy.md) |
+
+## Open tasks
+
+| ID | Task | Status | Who | Done when |
+| --- | --- | --- | --- | --- |
+| B-01 | Owner verdicts ✅/❌ on the three R5/R6 owner notices in the figma QA channel | blocked:owner | owner | Each notice has a reaction, and the intake ledger records it |
+| B-14 | Re-read the g2 attestation expiry on the pilot host and correct PILOT-deploy if it differs from 2027-02-15 | todo | agent | Value confirmed from the host |
+| B-03 | Real token usage and cost from the model bridges (claude -p JSON usage, Codex events); missing values are null, not 0 | doing | agent | Telemetry shows non-null usage for a real job; per-job cost metric in the DoD is measurable |
+| B-04 | R7 design: durable pipeline without session-run tunnels, sync loops or hand-started containers | doing | agent | `plans/R7-durable-pipeline.md` merged with slices and estimates |
+| B-05 | R7 slice 1: QA job adapter as a compose service with restart and healthcheck | doing | agent → deploy by lead session | Running as a service on the pilot; the hand-started container is removed |
+| B-06 | R7 remaining slices (figma generation host, bridge durability, bundle transfer without sync loops) | todo | agent | Defined by B-04 |
+| B-07 | Discovery interviewer pilot service (see [DISCOVERY](DISCOVERY.md)) | doing | agent | Deployed; one end-to-end interview by the agent; owner test link handed over |
+| B-08 | Owner tests the Discovery interviewer and approves sending links | blocked:owner | owner | Owner confirms; first 2–3 pilot links issued |
+| B-09 | Discovery pilot interviews: marketing/creatives, product/analytics, support/operations, dev/management | todo | owner sends links; agent follows up | ≥1 confirmed card per department |
+| B-10 | Discovery summary to a Buzz `discovery` channel plus an automation map document | todo | agent | Summary posted by a broker-backed agent identity; map lists candidates with impact/effort |
+| B-11 | Turn the top automation candidates into roadmap slices (R8+) | todo | agent proposes, owner picks | Owner-approved slices added to the roadmap |
+| B-12 | Discovery model path without the owner's Mac being awake | blocked:owner | owner decides | Either subscription login on the server is approved or an alternative is chosen |
+| B-13 | Discovery service repository on GitHub (currently a local repo) | blocked:owner | owner decides | Repository created or another home agreed |
+
+## Parked
+
+| ID | Task | Why parked |
+| --- | --- | --- |
+| P-01 | Team access to Buzz without the SSH tunnel (TLS host or Tailscale) | Only the owner uses Buzz today; needs a DNS record and nginx changes on a shared host. Revisit when a second person needs access |
+| P-02 | Full upstream sync / move to block/buzz-app (Buzz 1.0) | 65 conflicts, 55 migration commits; Buzz Rooh stays frozen until then |
+| P-03 | mesh-llm 0.80 port for the zip 8.6 advisory; tauri-plugin-updater with zip 9 | Owner choice; no exploitable advisory in our use |
+| P-04 | Golden set for QA review after ~20 human reviews | Needs review volume |
+| P-05 | Broker change so QA verifies signed job requests itself | Follow-up hardening after R7 |
+| P-06 | G0 bridge sandbox-exec and repair-via-bridge hardening | Follow-up hardening |
+
+## How to update
+
+1. Change the row in the same PR as the work; add the PR number in the "Done when" cell when closing.
+2. Move a finished row to "Done so far" with its evidence link.
+3. New owner decisions go to [decision records](decision-records.md) or an ADR, not here; this file only links to them.
