@@ -34,7 +34,7 @@ The runner host stays as a fallback for heavy test gates, not for the production
 
 ## 3. Generation on the team host — feasible
 
-- Capacity (2026-11-30): 8 vCPU, 31 GB RAM with about 21 GB available, 188 GB free disk, load under 1.5. QA-07 services are capped at about 5.5 CPU / 6.5 GB in total; Strands prod and stage use roughly 6 GB without limits.
+- Capacity (2026-11-30): 8 vCPU, 31 GB RAM with about 21 GB available, 188 GB free disk, load under 1.5. QA-07 services, including the job adapter, are capped at about 6 CPU / 7 GB in total; Strands prod and stage use roughly 6 GB without limits.
 - Load profile of one generation: A1–A3 are Figma REST calls and asset processing; G0 is a remote model call plus one static build; measured 170 s end to end on the runner host. The candidate bundle is under 3 MB (store total 21 MB after R3–R6).
 - Guard rails: CPU and memory limits on the run; one pipeline at a time (the R6 ledger lock already enforces one driver per ledger dir); start only when the Strands API reports idle (the QA-07 nightly uses the same check). G0 container mode needs the docker socket, the same privilege the QA adapter already has for its capture sandbox.
 - Inputs that move to the host: the Figma read token as a 0600 secret file (the owner issued it as a server token on 2026-11-25; confirm before copying), the harness at a pinned revision (archive, like QA-07 deploys, because org policy disables deploy keys), and the owner's A1 confirmation per run.
