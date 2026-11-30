@@ -1,6 +1,6 @@
 # Rooh Buzz pilot deployment
 
-Status, 2026-11-18: **pilot in progress.** Relay and two broker signers run on the team host; the R2 bridge publishes real QA-07 results and records reviewer verdicts (thread replies and ✅/❌/🔁 reactions). The human owner joined from the separate Buzz Rooh desktop build ([desktop-rooh-build.md](desktop-rooh-build.md)). Live R3–R6 gates are not run yet (see [Pending](#pending)).
+Status, 2026-11-30: **pilot in progress; live gates R2–R6 have evidence, owner verdicts are pending.** Relay and two broker signers run on the team host; the R2 bridge publishes real QA-07 results and records reviewer verdicts (thread replies and ✅/❌/🔁 reactions). The human owner uses the separate Buzz Rooh desktop build ([desktop-rooh-build.md](desktop-rooh-build.md)). Evidence: [R2](plans/R2-live-evidence.md), [R3](plans/R3-live-evidence.md), [R4](plans/R4-live-evidence.md), [R5](plans/R5-live-evidence.md), [R6](plans/R6-live-evidence.md). The Figma → QA pipeline is still started by hand (see [Pending](#pending)).
 
 This is a public repository: the document names no host, credential or private payload. Pubkeys, image digests and loopback ports are public by nature. The exact host, channel UUIDs and grant IDs live in the operator README on the host (`~/rooh-buzz/README.md`, `channels.env`).
 
@@ -32,12 +32,12 @@ One `serve` holds exactly one signer (agent key + owner auth tag) and refuses be
 
 | Identity | Pubkey | Notes |
 | --- | --- | --- |
-| Human owner (relay admin, admin in all three channels, sole QA verdict reviewer) | `7b8c8ab2a9bd08c97594d6ce458f87a3c80305b22c6eafe85bc90ae139bbcdda` | Created in the Buzz Rooh desktop build (own keychain service). |
-| Pilot operator (`RELAY_OWNER_PUBKEY`, NIP-OA owner of both agents for now) | `cc9450f6580aca6afa8466f5315a3e8dc9d20710b623afa187408b8768e8b7ac` | Generated on the host by `buzz-admin generate-key`. Agent attestations still name this key; re-attestation under the human owner is pending. |
-| QA-07 agent | `785b9ccc6cd88a454503fdafa3a20bf62889914008bbb550704c9ce8fcbbacfb` | Generation `3dda9543-bde1-49f9-9992-e85789f7e233` |
-| Figma2Code agent | `e2cee768b8e65a2485a898c99b688e15619cfd8d823181e78a0fcb8e36890a4d` | Generation `92b922df-1723-40c7-b459-5c90a4c830e6` |
+| Human owner (relay admin, admin in all three channels, sole verdict reviewer, NIP-OA owner of both agents since 2026-11-19) | `5b585245a1beaac9642f8c0979609172398781f59feea091f0b08b0d712b2de2` | Buzz Rooh desktop build key. Replaced the owner key used 2026-11-18, which was exposed and removed from the relay and channels on 2026-11-19. |
+| Pilot operator (`RELAY_OWNER_PUBKEY`, channel creator) | `cc9450f6580aca6afa8466f5315a3e8dc9d20710b623afa187408b8768e8b7ac` | Generated on the host by `buzz-admin generate-key`. No longer the NIP-OA owner of the agents (re-attested under the human owner on 2026-11-19). |
+| QA-07 agent | `785b9ccc6cd88a454503fdafa3a20bf62889914008bbb550704c9ce8fcbbacfb` | Generation g2 `94866a18…` (g1 `3dda9543…` fenced 2026-11-19) |
+| Figma2Code agent | `e2cee768b8e65a2485a898c99b688e15619cfd8d823181e78a0fcb8e36890a4d` | Generation g2 `008ce442…` (g1 `92b922df…` fenced 2026-11-19) |
 
-Owner attestations (NIP-OA, `buzz_sdk::nip_oa` format) for both agents carry **no kind restriction** (job kinds are not kind 9) and the expiry `created_at<1802649600` (**2027-02-15T00:00:00Z**), as ARCHITECTURE.md requires for handoff agents. Reissue before that date (see [Rotate](#rotate-an-agent-key-or-attestation)). Each `serve` re-verifies its attestation with `buzz_sdk::nip_oa::verify_auth_tag` at start; both started healthy, and relay copies of broker-signed events carry an `auth` tag that verifies against the operator key.
+Owner attestations (NIP-OA, `buzz_sdk::nip_oa` format) for both agents were issued by the key of the human owner on 2026-11-19 (generation rotation to g2) and carry **no kind restriction** (job kinds are not kind 9) and, as set up, the expiry `created_at<1802649600` (**2027-02-15T00:00:00Z**), as ARCHITECTURE.md requires for handoff agents (the g2 tags' expiry was not re-read for this refresh; confirm on the host). Reissue before that date (see [Rotate](#rotate-an-agent-key-or-attestation)). Each `serve` re-verifies its attestation with `buzz_sdk::nip_oa::verify_auth_tag` at start; both are healthy, and owner-attested posts from both agents were read back from the relay on 2026-11-19.
 
 Keys never leave the host: agent keys and auth tags are 0600 files under `broker/signing/<agent>/` (dir 0700); bearers are 0600 under `broker/credential/`. The only copy of a bearer is the QA-07 one, delivered by file to the QA-07 deployment on the same host (`~/rooh-qa07/secrets/buzz-broker.bearer`, 0600).
 
@@ -51,7 +51,7 @@ All channels are private streams created by the pilot operator (kind 9007, then 
 | `figma-candidates` | Figma2Code, human owner | R3: pinned Figma candidates for human review |
 | `figma-qa` | Figma2Code, QA-07, human owner | R5/R6: scoped Figma → QA handoff |
 
-R5 grant (in broker state, `peer-status` shows it): sender = Figma2Code generation `92b922df-…`, recipient = QA-07 pubkey, channel = `figma-qa`, capability `qa.review_candidate`, state `active`. No other grant exists, so any other sender, recipient, channel or capability is denied by the broker.
+R5 grant (in broker state, `peer-status` shows it): sender = Figma2Code generation g2 `008ce442…`, recipient = QA-07 pubkey, channel = `figma-qa`, capability `qa.review_candidate`, state `active`. Current grant id `824db3f7…`; earlier grants (`4ced2871…` for g1, `312a58ed…` revoked in the 2026-11-24 auto-dispatch rehearsal) are revoked. No other active grant exists, so any other sender, recipient, channel or capability is denied by the broker.
 
 ## Evidence (2026-11-17)
 
@@ -113,6 +113,17 @@ $B grant-revoke --grant-id <grantId>    # new requests under it are denied
 
 `pg_dump -Fc` of the relay database, a copy of `authority.db` **and its `-wal` file** taken with both brokers stopped (the broker does not checkpoint on exit, so the pair is the consistent state), and a tarball of `secrets/`, `broker/{signing,authority,grants,credential}` and the channel/task files. All stay on the host in `backups/` (0600). The first post-setup backup was taken on 2026-11-17 after the grant and smoke.
 
+## Live gate summary (2026-11-20 to 2026-11-25)
+
+| Gate | Result | Record |
+| --- | --- | --- |
+| R3 candidate | `candidate_ready` in 170 s, published to `figma-candidates` | [R3](plans/R3-live-evidence.md) |
+| R4 independent QA | PASS after four blocked attempts (contract, model outage, uncertainty under owner exclusions, stale capture) | [R4](plans/R4-live-evidence.md) |
+| R5 scoped handoff | PASS on the real relay; negatives denied before browser/model work | [R5](plans/R5-live-evidence.md) |
+| R6 bounded loop | auto-dispatch off/on, one-repair and second-defect-stop fixtures, metrics | [R6](plans/R6-live-evidence.md) |
+
+Besides the two brokers and the relay, the pilot's QA side runs the QA-07 deployment and an R5 adapter container (Playwright image) on the same host; the Figma side runs on a separate runner host and reaches the Figma2Code broker through a reconnecting tunnel. Model calls go through subscription bridges that report no token usage, so dollar cost is not measured.
+
 ## Owner onboarding
 
 1. Tunnel the relay: `ssh -N -L 3130:127.0.0.1:3130 <pilot-host>` (host name in the operator README).
@@ -133,8 +144,10 @@ $B grant-revoke --grant-id <grantId>    # new requests under it are denied
 
 | Item | Who | Blocks |
 | --- | --- | --- |
-| First human verdict on a QA-07 result in Buzz | owner | R2 Done, pilot Done |
-| Re-attest both agents under the human owner's key | owner signature + operator | removes the stand-in owner (Slice 0) |
-| Live R3 run: Claude subscription token and confirmation of the chosen frame | owner, then operator | R3 → R4 → R5 → R6 live gates |
+| Owner verdicts in Buzz: QA-07 results (R2), and pipeline notices `dae8aee6…` (R5/R6 happy path), `a478b503…` (real repair-fixture PASS), `d3c48445…` (swap fixture, reference swap disclosed) | owner | R2 Done, R6 Done, pilot Done |
+| Pipeline is hand-run: nothing starts Figma → QA automatically | operator, then owner decision on a scheduler | organization MVP (autonomous handoff) |
+| Cross-host candidate bundle transfer before `job.request` (temporary sync loop, racy) | Figma2Code harness follow-up | reliable repair loop |
+| Pre-sign guard flags long non-hex run ids as secrets (`secret:high_entropy`) | Figma2Code harness follow-up | repair run ids need a short workaround |
+| Model cost measurement (bridges report 0 tokens) | operator | R6 cost metric |
 | Team access without an SSH tunnel (TLS name or private network) | owner decision | organization use beyond one person |
-| Reissue attestations before 2027-02-15 | operator | agent publishing after expiry |
+| Confirm and, before 2027-02-15, reissue attestations | operator | agent publishing after expiry |
