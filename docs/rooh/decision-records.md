@@ -151,8 +151,21 @@ Each model-backed job records flat attributes. Their names follow the [OpenTelem
 | `rooh.job.duration_ms` | `started_at` to result ready | Report uses the bridge's `elapsedMs` for the whole A1–G0 run |
 | `rooh.cost.usd_estimate` | CLI `total_cost_usd` | Sum of `result.total_cost_usd` |
 | `rooh.cost.source` | `provider_reported`, or null | Same |
+| `rooh.cost.basis` | `subscription_equivalent` when a cost is present, else null | Same |
 
-Cost is the provider's own estimate. On a subscription it is the API-price equivalent, not an invoice. If the provider reports no cost, the value stays null; no price table is invented. A killed model process emits no `result` event, so its tokens and cost are null rather than zero.
+Cost is the provider's own estimate. On a subscription it is the API-price equivalent, not an invoice: `rooh.cost.basis` says so (`subscription_equivalent`; every model login here is a subscription). If the provider reports no cost, the value stays null; no price table is invented. A killed model process emits no `result` event, so its tokens and cost are null rather than zero. The same holds for any runner that cannot measure: usage that is all zero with no cost is recorded as null.
+
+Where each runner gets its numbers:
+
+| Runner | Source | Tokens | Cost | Duration |
+| --- | --- | --- | --- | --- |
+| `claude -p --output-format json` (QA review, QA-07 Claude bridge) | `usage`, `total_cost_usd`, `duration_ms`, `modelUsage` | yes | yes | CLI `duration_ms` |
+| Figma G0 Claude bridge (`G0_CLAUDE_MODE=bridge`) | Bridge response `telemetry` (the same CLI fields, numbers only), written into the attempt transcript as a `result` event | yes | yes | CLI `duration_ms` |
+| `codex exec --json` (QA-07 Codex bridge, Figma codex worker) | `turn.completed.usage`; codex counts cache reads inside `input_tokens`, so fresh input is `input - cached` | yes | no (null) | wall time of the call (QA-07), none (Figma) |
+
+A bridge that predates this change returns no usage; the caller records null, not 0.
+
+QA-07 runs write `usage-<day>.json` next to `bugs-<day>.md`. The completion marker carries it as an optional `telemetry` object, and the run ledger record keeps it (never in the envelope or the visible message). Several landings on one card are summed.
 
 Where the values are stored:
 
