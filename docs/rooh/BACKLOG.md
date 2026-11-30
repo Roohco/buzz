@@ -11,7 +11,7 @@ Read this section first when you come back to the program.
 **Running now.**
 - The pilot relay and both brokers run on the team host.
 - QA-07 is deployed at qa-agent `3dd367c`, with token-usage telemetry.
-- The QA job adapter is the compose service `job-adapter`. The old hand-started container is stopped and kept for rollback (B-21).
+- The QA job adapter is the compose service `job-adapter`. Since B-16 it runs from the stable job root `jobs/` next to the QA-07 checkout (store, ledger, exports, references); the dated R5 directory is archived as R5/R6 evidence. The old hand-started container is stopped and kept for rollback (B-21).
 - The Discovery interviewer is live. No employee has a link yet.
 - figma2code `develop` is at `03c560d` (bridge usage telemetry).
 
@@ -23,11 +23,10 @@ Read this section first when you come back to the program.
 - B-17: OK to put the Figma token file on the team host.
 
 **Next agent work, in order.**
-1. B-16: stable job root.
-2. B-17: Figma runner on the team host, once the owner says OK.
-3. B-14: attestation expiry check.
-4. B-21: remove the old adapter container after a few clean days.
-5. After B-08: B-09 interviews, then B-10 summary, then B-11 roadmap slices.
+1. B-17: Figma runner on the team host, once the owner says OK. It writes the candidate store in the stable job root (B-16).
+2. B-21: remove the old adapter container after a few clean days.
+3. B-23: reissue both agent attestations before 2027-02-15 (the owner signs).
+4. After B-08: B-09 interviews, then B-10 summary, then B-11 roadmap slices.
 
 **Where things are.**
 - Pilot operations: [PILOT-deploy](PILOT-deploy.md) and the operator README on the host.
@@ -64,6 +63,8 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 | B-06 R7 remaining slices defined | done 2026-11-30, split into B-15–B-20 | [R7 plan §6](plans/R7-durable-pipeline.md#6-slices) |
 | B-03 Real token usage/cost from model bridges (null, not 0; Claude cost = subscription_equivalent) | done 2026-11-30 | figma2code #348, qa-agent #165, buzz #26; deployed QA-07 3dd367c |
 | B-05 QA job adapter as compose service `job-adapter` | done 2026-11-30, switched over and healthy on the pilot | qa-agent #164; hand-started container stopped, kept for rollback |
+| B-16 R7 stable job root on the team host | done 2026-11-30: store, ledger (21 records, all terminal), exports and references copied with sha256 verification into `jobs/` next to the QA-07 checkout; `QA07_JOB_DIR` switched; adapter healthy and its ledger still knows every earlier request id; dated R5 directory archived as evidence | configuration only, no code change; QA-07 stays at `3dd367c` |
+| B-14 g2 attestation expiry re-read on the pilot host | done 2026-11-30: both g2 owner auth tags on the host carry `created_at<1802649600` (2027-02-15 00:00 UTC) | [PILOT-deploy](PILOT-deploy.md); reissue tracked as B-23 |
 | B-07 Discovery interviewer pilot service | done 2026-11-30, AC-01…AC-06 pass | [DISCOVERY](DISCOVERY.md); local repo until B-13 |
 | Buzz Rooh desktop flavor, owner key, re-attested agents | done 2026-11-18/19 | [desktop build](desktop-rooh-build.md), [pilot](PILOT-deploy.md) |
 
@@ -74,9 +75,8 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 | B-01 | Owner verdicts ✅/❌ on the three R5/R6 owner notices in the figma QA channel: `dae8aee6…` (R5/R6 happy path), `a478b503…` (real repair-fixture PASS), `d3c48445…` (swap fixture, reference swap disclosed) | blocked:owner | owner | Each notice has a reaction, and the intake ledger records it |
 | B-21 | Remove the stopped hand-started adapter container after the compose service has run cleanly for a few days | todo | agent | Container removed; adapter healthy |
 | B-22 | Discovery bridge: Claude subscription context leaks the account email/name to the model — prompt rule + bridge redaction shipped; recheck after any CLI upgrade | todo | agent | One probe per CLI upgrade returns no account identity |
-| B-14 | Re-read the g2 attestation expiry on the pilot host and correct PILOT-deploy if it differs from 2027-02-15 | todo | agent | Value confirmed from the host |
+| B-23 | Reissue both agent attestations before 2027-02-15 (owner signs) | todo | owner signs, agent installs | New `owner.auth-tag` on both brokers with a later expiry; both brokers healthy; PILOT-deploy updated |
 | B-15 | R7: Claude subscription bridge on the team host for QA review and G0 (own login volume, loopback); retire the Mac bridges and their tunnels. 1–1.5 d | blocked:owner | owner logs in (same decision as B-12), then agent | Adapter, QA-07 and G0 calls succeed with the Mac asleep |
-| B-16 | R7: stable job root on the team host (out of the dated R5 directory), shared by the Figma side (writes the store) and QA (reads). 0.5 d | todo | agent | Adapter runs from the new root; old directory archived |
 | B-17 | R7: Figma2Code runner on the team host — image, pinned harness, Figma token file, compose one-shot with CPU/memory limits and Strands-idle wait; writes the shared store, so the sync loops and the broker tunnel are deleted. 2–3 d | todo (token file needs owner OK) | agent | One pipeline generated on the team host reaches QA without any sync loop or tunnel |
 | B-18 | R7: G0 through the team-host bridge (or Codex container mode) and one live pipeline end to end on the team host with the Macs asleep. 1 d | todo | agent | Evidence record for that run |
 | B-19 | R7: pipeline start from Buzz — Figma2Code intake service; A1 frame confirmation as an owner reaction; one pipeline at a time. 3–5 d | todo | agent | Owner task in Buzz starts a pipeline without an operator |
