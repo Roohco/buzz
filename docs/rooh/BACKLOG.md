@@ -22,7 +22,6 @@ Read this section first when you come back to the program.
 - B-08: try the Discovery test link and approve sending links.
 - Forwarding the Discovery pilot links to employees (after B-08).
 - B-23: signing the reissued attestations.
-- B-13: GitHub repository for the Discovery service.
 
 **Next agent work, in order.**
 1. B-18: add the broker variables to the runner's `runner.env`, add a `pipelines.json` entry, then run one pipeline end to end on the team host with the Macs asleep. The owner login (B-15) is done.
@@ -69,7 +68,8 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 | B-16 R7 stable job root on the team host | done 2026-11-30: store, ledger (21 records, all terminal), exports and references copied with sha256 verification into `jobs/` next to the QA-07 checkout; `QA07_JOB_DIR` switched; adapter healthy and its ledger still knows every earlier request id; dated R5 directory archived as evidence | configuration only, no code change; QA-07 stays at `3dd367c` |
 | B-14 g2 attestation expiry re-read on the pilot host | done 2026-11-30: both g2 owner auth tags on the host carry `created_at<1802649600` (2027-02-15 00:00 UTC) | [PILOT-deploy](PILOT-deploy.md); reissue tracked as B-23 |
 | B-17 R7 Figma2Code runner on the team host | done 2026-11-30: compose one-shot `rooh-figma-runner` (tools-only image, harness `03c560d` mounted read-only, Figma token and G0 bridge token as read-only 0600 files, host loopback, 2 CPU / 3 GB, one run at a time, Strands-idle wait). Run `f2c-b17-bts1-1201b`: A1 source identical to the R6 input, owner confirmation of 2026-11-20 re-bound, A1→A3 on the team host, G0 `claude-opus-5-5` through a temporary Mac bridge → `candidate_ready` in 175 s, bundle `d5cb9247…` written into the shared store and visible to the QA adapter; dry run, nothing published. G0 URL now points at the team-host bridge (B-15) | figma2code #349 `53dd118`; [R7 plan](plans/R7-durable-pipeline.md) |
-| B-07 Discovery interviewer pilot service | done 2026-11-30, AC-01…AC-06 pass | [DISCOVERY](DISCOVERY.md); local repo until B-13 |
+| B-07 Discovery interviewer pilot service | done 2026-11-30, AC-01…AC-06 pass | [DISCOVERY](DISCOVERY.md); Roohco/rooh-discovery |
+| B-13 Discovery service repository on GitHub | done 2026-11-30: private Roohco/rooh-discovery | — |
 | Buzz Rooh desktop flavor, owner key, re-attested agents | done 2026-11-18/19 | [desktop build](desktop-rooh-build.md), [pilot](PILOT-deploy.md) |
 
 ## Open tasks
@@ -85,11 +85,10 @@ Every Rooh department runs its routine through agents coordinated in Buzz, with 
 | B-19 | R7: pipeline start from Buzz — Figma2Code intake service; A1 frame confirmation as an owner reaction; one pipeline at a time. 3–5 d | todo | agent | Owner task in Buzz starts a pipeline without an operator |
 | B-20 | R7: ops — deploy idle check counts adapter jobs, alerts for the Figma runner, retention for the runner's G0 workspaces (`tmp/`, about 75 MB per run), remove Mac/runner-host leftovers. The Mac qa07-model-bridge must stay up while Vuppi depends on it (Vuppi reaches it through a reverse tunnel), so retiring it waits until Vuppi has its own bridge. The old Mac plists (QA tunnel, Discovery tunnel and bridge) are disabled, reversible with `launchctl enable gui/<uid>/<label>`, and can be removed here. 0.5–1 d | todo | agent | Nothing of the pipeline runs from a session or a Mac |
 | B-08 | Owner tests the Discovery interviewer (own test link) and approves sending links | blocked:owner | owner | Owner confirms; first 2–3 pilot links issued |
-| B-09 | Discovery pilot interviews: marketing/creatives, product/analytics, support/operations, dev/management | todo | owner sends links; agent follows up | ≥1 confirmed card per department |
+| B-09 | Discovery pilot interviews in the 8 org-structure departments (product, marketing, design, ua, web, ios, support, ops; re-cut 2026-12-01), wave 1 ua/support/product/web/design, wave 2 marketing/ios/ops — plan in rooh-discovery `docs/DEPARTMENTS.md` | todo | owner sends links; agent follows up | ≥1 confirmed card per department |
 | B-10 | Discovery summary to a Buzz `discovery` channel plus an automation map document | todo | agent | Summary posted by a broker-backed agent identity; map lists candidates with impact/effort |
 | B-11 | Turn the top automation candidates into roadmap slices (R8+) | todo | agent proposes, owner picks | Owner-approved slices added to the roadmap |
 | B-12 | Discovery model path without the owner's Mac being awake | done 2026-12-01 (covered by B-15) | owner (login) | Closed by the B-15 login |
-| B-13 | Discovery service repository on GitHub (currently a local repo) | blocked:owner | owner decides | Repository created or another home agreed |
 
 ## Parked
 
