@@ -65,7 +65,7 @@ Tracked as backlog rows (see [BACKLOG](../BACKLOG.md)); estimates are engineerin
 | Row | Slice | Size | Depends on |
 | --- | --- | --- | --- |
 | B-05 | QA job adapter as compose service | 0.5 d, done in code | — |
-| B-15 | Claude subscription bridge on the team host (QA + G0), retire the Mac bridges and tunnels | 1–1.5 d | owner login (B-12) |
+| B-15 | Claude subscription bridge on the team host (QA + G0), retire the Mac bridges and tunnels; done 2026-12-01 (QA and Discovery switched, G0 runner on the bridge; the Mac qa07-model-bridge stays until Vuppi has its own, B-20) | 1–1.5 d | owner login (B-12) |
 | B-16 | Stable job root on the team host (out of the dated R5 directory) shared by both sides; done 2026-11-30, `jobs/` next to the QA-07 checkout | 0.5 d | B-05 deployed |
 | B-17 | Figma2Code runner on the team host: image, pinned harness, Figma token file, compose one-shot with limits and Strands-idle wait, writes the shared store; done 2026-11-30 (figma2code #349, `deploy/team-host`), verified with G0 through a temporary Mac bridge | 2–3 d | B-16; owner OK for the token file |
 | B-18 | G0 through the team-host bridge (or Codex container mode) and one live pipeline end to end on the team host | 1 d | B-15, B-17 |
