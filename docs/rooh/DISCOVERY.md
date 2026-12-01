@@ -16,7 +16,7 @@ Status: pilot service live since 2026-11-30 (AC-01…AC-06 pass); waiting for th
 | --- | --- |
 | Where it runs | Our own web service. Not everyone has a claude.ai account, so the link must work without one |
 | Model | Rooh Claude subscription through a `claude -p` bridge (the same pattern as the G0 and QA-07 bridges). No API key, no Codex |
-| Pilot departments | Marketing/creatives, product/analytics, support/operations, dev/management |
+| Pilot departments | Marketing/creatives, product/analytics, support/operations, dev/management. **Re-cut 2026-12-01 (owner)** to the Notion org structure: product/analytics/PM, marketing, design & motion, UA & CI, web, iOS, support & QA, operations, plus `general` for the CEO and leads. Org map and per-department preparation: rooh-discovery `docs/ORG.md`, `docs/DEPARTMENTS.md` |
 | Where results go | A short summary in a Buzz `discovery` channel plus a full automation map document |
 
 ## Scope lock
@@ -81,7 +81,7 @@ The service runs as its own compose project on the team host, on loopback, behin
 - A reverse tunnel to a Unix socket connects the bridge to the service; it reconnects in about 6 s.
 - The admin CLI creates, lists, revokes, purges and exports links.
 - The provider can be switched to the Anthropic API, but that is not enabled (owner's money decision).
-- The service repository holds the operator README with commands and limits. It is local, with a source bundle kept on the host, until B-13.
+- The service repository holds the operator README with commands and limits. It lives in the private repository Roohco/rooh-discovery (B-13, 2026-11-30).
 
 **Verified.** The agent ran one full interview through the public URL as a marketing creative: 13 answers, card, one correction, confirmation, export.
 
